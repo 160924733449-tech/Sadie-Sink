@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* 4. "Light Spring" Color Palette Configuration */
+@theme {
+  --color-canvas: #F9F6F0; /* Creamy White */
+  --color-terracotta: #E2725B; /* Soft Terracotta */
+  --color-aqua: #A1D6E2; /* Light Aqua */
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: #1a1a1a;
+  overflow-x: hidden;
+}
+header {
+  position: fixed; /* Keeps it at the top of the screen */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100; /* Keeps it above your images and text */
+  background-color: white; 
+  
+  /* The scroll animation magic */
+  animation: fade-out-header linear forwards;
+  animation-timeline: scroll(root);
+}
+
+@keyframes fade-out-header {
+  0% { 
+    opacity: 1; /* Fully visible at the absolute top of the page */
+    visibility: visible;
+  }
+  
+  10% { 
+    opacity: 0; /* Fades out quickly as you scroll down */
+    visibility: hidden; /* IMPORTANT: This stops the invisible header from blocking clicks! */
+  }
+  
+  100% { 
+    opacity: 0; /* Stays invisible all the way to the bottom */
+    visibility: hidden;
+  }
+}
+img {
+  height: 100vh; /* Keeps the full height */
+  width: auto;
+  object-fit: contain; /* Shows the full image without cropping! */
+}
+/* 6. Film Grain Texture Overlay */
+.film-grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.03;
+  mix-blend-mode: multiply;
+  background-image: url("https://upload.wikimedia.org/wikipedia/commons/7/76/1k_Dissolve_Noise_Texture.png"); 
+}
