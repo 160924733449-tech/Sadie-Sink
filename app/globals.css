@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* "Light Spring" Color Palette Configuration */
+@theme {
+  --color-canvas: #F9F6F0; /* Creamy White */
+  --color-terracotta: #E2725B; /* Soft Terracotta */
+  --color-aqua: #A1D6E2; /* Light Aqua */
+}
+
+/* ─── Global Smoothness ─── */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: #1a1a1a;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Header Scroll Fade ─── */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: white;
+  animation: fade-out-header linear forwards;
+  animation-timeline: scroll(root);
+}
+
+@keyframes fade-out-header {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  10% {
+    opacity: 0;
+    visibility: hidden;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ─── Original Image Sizing ─── */
+img {
+  height: 100vh;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ─── Film Grain Texture Overlay (Optimized) ─── */
+.film-grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.025;
+  mix-blend-mode: multiply;
+  background-image: url("https://upload.wikimedia.org/wikipedia/commons/7/76/1k_Dissolve_Noise_Texture.png");
+  will-change: auto;
+  transform: translateZ(0); /* Promote to own compositing layer */
+}
+
+/* ─── GPU-Composited Motion Elements ─── */
+.gpu-layer {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ─── Smooth Image Rendering ─── */
+.editorial-image {
+  image-rendering: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* ─── Typography Smoothing for Large Display Text ─── */
+.display-text {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* ─── Smooth Intro Curtain ─── */
+.intro-curtain {
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.intro-curtain.is-open {
+  transform: translate3d(0, -100%, 0);
+}
+
+/* ─── Subtle Parallax Image Hover Enhancement ─── */
+.scene-image-wrapper {
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.scene-image-wrapper img {
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.scene-image-wrapper:hover img {
+  transform: scale(1.02);
+}
+
+/* ─── Scroll-Linked Scene Transitions ─── */
+.story-section {
+  will-change: auto;
+}
+
+/* ─── Audio Button Polish ─── */
+.audio-btn {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transition: background-color 0.15s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+
+.audio-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.08);
+}
+
+.audio-btn:active {
+  transform: scale(0.96);
+}
+
+/* ─── Silk Thread Smoothing ─── */
+.silk-thread {
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
